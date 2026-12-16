@@ -55,6 +55,15 @@
     const displayName = profile.display_name || 'ALI HASSAN SALI';
     const profileImg = resolveAsset(profile.profile_image || 'assets/images/profile_pic.jpg');
     const email = profile.email || 'alihassansa@gmail.com';
+    const copy = profile.site_copy || {};
+
+    // Bind every [data-copy="key"] element on the page
+    document.querySelectorAll('[data-copy]').forEach((el) => {
+      const k = el.getAttribute('data-copy');
+      if (k && typeof copy[k] === 'string' && copy[k].trim() !== '') {
+        el.textContent = copy[k];
+      }
+    });
 
     document.title = `${displayName} — Portfolio`;
 
@@ -132,7 +141,8 @@
     }
     const footerCopy = document.querySelector('[data-footer-copy]');
     if (footerCopy) {
-      footerCopy.textContent = `© ${new Date().getFullYear()} ${displayName}. Built with Vanilla CSS & Turso SQLite.`;
+      const credit = copy.footer_credit || 'Built with Vanilla CSS & Turso SQLite.';
+      footerCopy.textContent = `© ${new Date().getFullYear()} ${displayName}. ${credit}`;
     }
 
     // Chapter 3: Capability Pillars
@@ -166,11 +176,12 @@
 
     // Chapter 4: Projects + Category Filters
     const categories = [...new Set(projects.map((p) => (p.category || '').trim()).filter(Boolean))];
+    const filterAllLabel = copy.work_filter_all || 'All';
     const filterBar = document.querySelector('[data-filter-bar]');
     if (filterBar) {
       if (categories.length > 1) {
         filterBar.innerHTML = [
-          `<button class="filter-btn is-active" type="button" data-filter-btn="all">All (${projects.length})</button>`,
+          `<button class="filter-btn is-active" type="button" data-filter-btn="all">${esc(filterAllLabel)} (${projects.length})</button>`,
           ...categories.map(
             (cat) => `<button class="filter-btn" type="button" data-filter-btn="${esc(cat)}">${esc(cat)}</button>`
           ),
@@ -180,6 +191,8 @@
       }
     }
 
+    const hoverPill = copy.work_hover_pill || 'Read Case Study ↗';
+    const cardCta = copy.work_card_cta || 'Explore Case Study →';
     const showcaseList = document.querySelector('[data-showcase-list]');
     if (showcaseList) {
       showcaseList.innerHTML = projects
@@ -190,7 +203,7 @@
             <article class="showcase-card ${idx % 2 === 1 ? 'is-reversed' : ''} reveal" data-project-card data-category="${esc(p.category)}">
               <a href="${href}" class="showcase-media" aria-label="Open case study: ${esc(p.title)}">
                 <img src="${esc(cover)}" alt="${esc(p.title)}" loading="lazy" data-parallax-img>
-                <span class="showcase-hover-pill">Read Case Study ↗</span>
+                <span class="showcase-hover-pill">${esc(hoverPill)}</span>
               </a>
               <div class="showcase-info">
                 <div class="showcase-index">
@@ -209,7 +222,7 @@
                     : ''
                 }
                 <div style="padding-top: 0.4rem;">
-                  <a href="${href}" class="btn btn-ghost">Explore Case Study →</a>
+                  <a href="${href}" class="btn btn-ghost">${esc(cardCta)}</a>
                 </div>
               </div>
             </article>
@@ -219,6 +232,7 @@
     }
 
     // Chapter 5: Achievements & Experiences
+    const proofLabel = copy.achievements_proof_label || 'Proof ↗';
     const achList = document.querySelector('[data-achievements-list]');
     if (achList) {
       achList.innerHTML = achievements
@@ -233,7 +247,7 @@
                 <span class="ledger-issuer">${esc(a.issuer)} · ${esc(a.category)}</span>
               </div>
               <div>
-                ${proof ? `<a href="${esc(proof)}" target="_blank" rel="noopener noreferrer" class="ledger-link">Proof ↗</a>` : ''}
+                ${proof ? `<a href="${esc(proof)}" target="_blank" rel="noopener noreferrer" class="ledger-link">${esc(proofLabel)}</a>` : ''}
               </div>
             </article>
           `;

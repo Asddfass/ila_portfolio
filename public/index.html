@@ -22,11 +22,11 @@
       </a>
 
       <nav class="site-nav" data-site-nav aria-label="Primary">
-        <a href="#story">Story</a>
-        <a href="#capabilities">Capabilities</a>
-        <a href="#work">Work</a>
-        <a href="#achievements">Achievements</a>
-        <a href="#contact">Contact</a>
+        <a href="#story" data-copy="nav_story">Story</a>
+        <a href="#capabilities" data-copy="nav_capabilities">Capabilities</a>
+        <a href="#work" data-copy="nav_work">Work</a>
+        <a href="#achievements" data-copy="nav_achievements">Achievements</a>
+        <a href="#contact" data-copy="nav_contact">Contact</a>
       </nav>
 
       <div class="header-right">
@@ -61,8 +61,8 @@
           </p>
 
           <div class="hero-actions">
-            <a href="#work" class="btn btn-light">Selected Work →</a>
-            <a href="#story" class="btn btn-ghost-dark">Read the Story</a>
+            <a href="#work" class="btn btn-light" data-copy="hero_cta_primary">Selected Work →</a>
+            <a href="#story" class="btn btn-ghost-dark" data-copy="hero_cta_secondary">Read the Story</a>
           </div>
         </div>
 
@@ -80,7 +80,7 @@
       <div class="container hero-footer-bar">
         <span data-hero-counts>Selected Case Studies · Milestones</span>
         <a href="#story" class="scroll-cue">
-          <span>Scroll to explore</span>
+          <span data-copy="hero_scroll_cue">Scroll to explore</span>
           <span class="scroll-cue-line" aria-hidden="true"></span>
         </a>
       </div>
@@ -91,7 +91,7 @@
       <div class="story-sticky">
         <div class="container story-inner">
           <div class="story-header">
-            <span>01 / THE STORY</span>
+            <span data-copy="story_kicker">01 / THE STORY</span>
             <div class="story-progress-bar" aria-hidden="true">
               <div class="story-progress-fill" data-story-fill></div>
             </div>
@@ -103,19 +103,19 @@
 
           <div class="story-metrics">
             <div>
-              <span class="meta-cell-label">Discipline</span>
-              <span class="meta-cell-value">Web · AI · Embedded Vision</span>
+              <span class="meta-cell-label" data-copy="metric_1_label">Discipline</span>
+              <span class="meta-cell-value" data-copy="metric_1_value">Web · AI · Embedded Vision</span>
             </div>
             <div>
-              <span class="meta-cell-label">Published Work</span>
+              <span class="meta-cell-label" data-copy="metric_2_label">Published Work</span>
               <span class="meta-cell-value mono" data-metric-projects>4 Case Studies</span>
             </div>
             <div>
-              <span class="meta-cell-label">Experience</span>
+              <span class="meta-cell-label" data-copy="metric_3_label">Experience</span>
               <span class="meta-cell-value mono" data-metric-exp>2 Core Chapters</span>
             </div>
             <div>
-              <span class="meta-cell-label">Availability</span>
+              <span class="meta-cell-label" data-copy="metric_4_label">Availability</span>
               <span class="meta-cell-value" data-metric-status>Open to collaborations &amp; roles</span>
             </div>
           </div>
@@ -128,7 +128,7 @@
       <div class="pillars-sticky">
         <div class="container pillars-grid">
           <div>
-            <div class="pillars-kicker">02 / HOW I BUILD</div>
+            <div class="pillars-kicker" data-copy="capabilities_kicker">02 / HOW I BUILD</div>
             <div class="pillars-nav-list" role="tablist" aria-label="Engineering capabilities" data-pillars-nav></div>
           </div>
           <div class="pillars-stage-panel" data-pillars-slides></div>
@@ -141,8 +141,8 @@
       <div class="container">
         <div class="section-header">
           <div>
-            <span class="section-kicker">03 / Selected Work</span>
-            <h2 class="section-title">Featured Case Studies</h2>
+            <span class="section-kicker" data-copy="work_kicker">03 / Selected Work</span>
+            <h2 class="section-title" data-copy="work_title">Featured Case Studies</h2>
           </div>
           <div class="filter-bar" role="tablist" aria-label="Filter projects by category" data-filter-bar></div>
         </div>
@@ -155,7 +155,7 @@
     <section id="achievements" class="section">
       <div class="container profile-story-grid">
         <aside class="sticky-portrait-col reveal">
-          <span class="section-kicker">04 / Profile &amp; Record</span>
+          <span class="section-kicker" data-copy="profile_kicker">04 / Profile &amp; Record</span>
           <div class="portrait-editorial-frame">
             <img src="/assets/images/profile_pic.jpg" alt="ALI HASSAN SALI" loading="lazy" data-profile-img>
           </div>
@@ -164,14 +164,14 @@
 
         <div>
           <div style="margin-bottom: 4rem;">
-            <span class="section-kicker">Recognition &amp; Milestones</span>
-            <h2 class="section-title" style="margin-bottom: 2rem;">Achievements</h2>
+            <span class="section-kicker" data-copy="achievements_kicker">Recognition &amp; Milestones</span>
+            <h2 class="section-title" style="margin-bottom: 2rem;" data-copy="achievements_title">Achievements</h2>
             <div class="ledger-list" data-achievements-list></div>
           </div>
 
           <div id="experience">
-            <span class="section-kicker">Background</span>
-            <h2 class="section-title" style="margin-bottom: 2rem;">Experience &amp; Timeline</h2>
+            <span class="section-kicker" data-copy="experience_kicker">Background</span>
+            <h2 class="section-title" style="margin-bottom: 2rem;" data-copy="experience_title">Experience &amp; Timeline</h2>
             <div class="exp-list" data-experiences-list></div>
           </div>
         </div>
@@ -182,12 +182,12 @@
     <section id="contact" class="closing-section">
       <div class="container contact-block">
         <div>
-          <span class="section-kicker" style="color: var(--accent-status-bright);">05 / Start a Conversation</span>
-          <h2 class="contact-headline">Let's build something deliberate.</h2>
+          <span class="section-kicker" style="color: var(--accent-status-bright);" data-copy="contact_kicker">05 / Start a Conversation</span>
+          <h2 class="contact-headline" data-copy="contact_headline">Let's build something deliberate.</h2>
         </div>
 
         <div class="contact-details">
-          <p class="contact-bio">
+          <p class="contact-bio" data-copy="contact_subcopy">
             Available for software engineering collaborations, web systems, and applied AI projects.
           </p>
           <a href="mailto:alihassansa@gmail.com" class="btn btn-light" data-contact-email>alihassansa@gmail.com →</a>
@@ -200,7 +200,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span data-footer-copy>© 2026 ALI HASSAN SALI. Built with Vanilla CSS &amp; Turso SQLite.</span>
-      <a href="/admin" class="footer-cms-link">CMS Admin →</a>
+      <a href="/admin" class="footer-cms-link" data-copy="footer_cms_label">CMS Admin →</a>
     </div>
   </footer>
 

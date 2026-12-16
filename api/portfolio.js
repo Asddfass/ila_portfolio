@@ -1,5 +1,6 @@
 import { fetchAllPortfolioData, getDb } from '../lib/db.js';
 import { decodeJsonList, getQueryParam, sendJson } from '../lib/helpers.js';
+import { DEFAULT_SITE_COPY } from '../lib/seed.js';
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') {
@@ -43,10 +44,21 @@ export default async function handler(req, res) {
         nextProject = allPublished[(idx + 1) % allPublished.length];
       }
 
+      const rawProfile = profRes.rows[0] ? { ...profRes.rows[0] } : {};
+      let parsedCopy = {};
+      if (rawProfile.site_copy) {
+        try {
+          const dec = JSON.parse(String(rawProfile.site_copy));
+          if (dec && typeof dec === 'object') parsedCopy = dec;
+        } catch {
+          parsedCopy = {};
+        }
+      }
+
       return sendJson(res, {
         ok: true,
         data: {
-          site_profile: profRes.rows[0] ? { ...profRes.rows[0] } : {},
+          site_profile: { ...rawProfile, site_copy: { ...DEFAULT_SITE_COPY, ...parsedCopy } },
           project,
           nextProject,
         },

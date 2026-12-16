@@ -1,6 +1,7 @@
 import { getSession } from '../lib/auth.js';
 import { fetchAllPortfolioData, getDb, importPortfolioPayload } from '../lib/db.js';
 import { getQueryParam, normalizeList, readJsonBody, sendJson, slugify } from '../lib/helpers.js';
+import { DEFAULT_SITE_COPY } from '../lib/seed.js';
 
 export default async function handler(req, res) {
   const session = getSession(req);
@@ -65,6 +66,28 @@ export default async function handler(req, res) {
           ],
         });
         return sendJson(res, { ok: true, message: 'Profile saved.' });
+      }
+
+      case 'save_site_copy': {
+        const incoming = body.site_copy && typeof body.site_copy === 'object' ? body.site_copy : {};
+        const clean = {};
+        for (const key of Object.keys(DEFAULT_SITE_COPY)) {
+          const val = incoming[key];
+          clean[key] = typeof val === 'string' && val.trim() !== '' ? val.trim() : DEFAULT_SITE_COPY[key];
+        }
+        await db.execute({
+          sql: "UPDATE site_profile SET site_copy = ?, updated_at = datetime('now') WHERE id = 1",
+          args: [JSON.stringify(clean)],
+        });
+        return sendJson(res, { ok: true, site_copy: clean, message: 'Site copy & labels saved.' });
+      }
+
+      case 'reset_site_copy': {
+        await db.execute({
+          sql: "UPDATE site_profile SET site_copy = ?, updated_at = datetime('now') WHERE id = 1",
+          args: [JSON.stringify(DEFAULT_SITE_COPY)],
+        });
+        return sendJson(res, { ok: true, site_copy: DEFAULT_SITE_COPY, message: 'Site copy reset to defaults.' });
       }
 
       case 'save_project': {

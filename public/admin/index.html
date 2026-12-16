@@ -38,6 +38,9 @@
         <button class="cms-nav-btn" type="button" data-tab-btn="profile">
           <span>Site Profile</span>
         </button>
+        <button class="cms-nav-btn" type="button" data-tab-btn="copy">
+          <span>Site Copy &amp; Labels</span>
+        </button>
         <button class="cms-nav-btn" type="button" data-tab-btn="backup">
           <span>Backup &amp; Cloud</span>
         </button>
@@ -176,6 +179,67 @@
           </div>
           <div class="field is-full form-actions">
             <button type="submit" class="btn btn-primary">Save Site Profile</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Panel 5b: Site Copy & Labels (Every UI String Editable) -->
+      <section class="cms-panel" data-tab-panel="copy">
+        <div class="cms-topbar">
+          <div>
+            <h1 class="cms-page-title">Site Copy &amp; Labels</h1>
+            <p class="cms-page-sub">Edit every navigation link, section kicker, heading, button label, metric, and footer string across your entire site.</p>
+          </div>
+          <button type="button" class="btn" id="resetCopyBtn">Reset to Defaults</button>
+        </div>
+        <form id="siteCopyForm" class="card form-grid">
+          <div class="field is-full"><strong style="font-family:var(--font-display);">Navigation &amp; Hero Buttons</strong></div>
+          <div class="field"><label>Nav: Story</label><input type="text" name="nav_story"></div>
+          <div class="field"><label>Nav: Capabilities</label><input type="text" name="nav_capabilities"></div>
+          <div class="field"><label>Nav: Work</label><input type="text" name="nav_work"></div>
+          <div class="field"><label>Nav: Achievements</label><input type="text" name="nav_achievements"></div>
+          <div class="field"><label>Nav: Contact</label><input type="text" name="nav_contact"></div>
+          <div class="field"><label>Hero Scroll Cue</label><input type="text" name="hero_scroll_cue"></div>
+          <div class="field"><label>Hero Primary Button</label><input type="text" name="hero_cta_primary"></div>
+          <div class="field"><label>Hero Secondary Button</label><input type="text" name="hero_cta_secondary"></div>
+
+          <div class="field is-full" style="padding-top:1rem; border-top:1px solid var(--border-hairline);"><strong style="font-family:var(--font-display);">Story Chapter &amp; Metrics</strong></div>
+          <div class="field is-full"><label>Story Kicker</label><input type="text" name="story_kicker"></div>
+          <div class="field"><label>Metric 1 Label</label><input type="text" name="metric_1_label"></div>
+          <div class="field"><label>Metric 1 Value</label><input type="text" name="metric_1_value"></div>
+          <div class="field"><label>Metric 2 Label (Projects)</label><input type="text" name="metric_2_label"></div>
+          <div class="field"><label>Metric 3 Label (Experience)</label><input type="text" name="metric_3_label"></div>
+          <div class="field"><label>Metric 4 Label (Availability)</label><input type="text" name="metric_4_label"></div>
+          <div class="field"><label>Capabilities Kicker</label><input type="text" name="capabilities_kicker"></div>
+
+          <div class="field is-full" style="padding-top:1rem; border-top:1px solid var(--border-hairline);"><strong style="font-family:var(--font-display);">Selected Work &amp; Case Study Cards</strong></div>
+          <div class="field"><label>Work Section Kicker</label><input type="text" name="work_kicker"></div>
+          <div class="field"><label>Work Section Title</label><input type="text" name="work_title"></div>
+          <div class="field"><label>Filter "All" Label</label><input type="text" name="work_filter_all"></div>
+          <div class="field"><label>Card Hover Pill</label><input type="text" name="work_hover_pill"></div>
+          <div class="field is-full"><label>Card Button Label</label><input type="text" name="work_card_cta"></div>
+
+          <div class="field is-full" style="padding-top:1rem; border-top:1px solid var(--border-hairline);"><strong style="font-family:var(--font-display);">Profile, Achievements &amp; Experience</strong></div>
+          <div class="field"><label>Profile Column Kicker</label><input type="text" name="profile_kicker"></div>
+          <div class="field"><label>Achievements Proof Link</label><input type="text" name="achievements_proof_label"></div>
+          <div class="field"><label>Achievements Kicker</label><input type="text" name="achievements_kicker"></div>
+          <div class="field"><label>Achievements Title</label><input type="text" name="achievements_title"></div>
+          <div class="field"><label>Experience Kicker</label><input type="text" name="experience_kicker"></div>
+          <div class="field"><label>Experience Title</label><input type="text" name="experience_title"></div>
+
+          <div class="field is-full" style="padding-top:1rem; border-top:1px solid var(--border-hairline);"><strong style="font-family:var(--font-display);">Contact, Footer &amp; Case Study Page</strong></div>
+          <div class="field"><label>Contact Kicker</label><input type="text" name="contact_kicker"></div>
+          <div class="field"><label>Contact Headline</label><input type="text" name="contact_headline"></div>
+          <div class="field is-full"><label>Contact Subtext</label><textarea name="contact_subcopy" style="min-height:70px"></textarea></div>
+          <div class="field"><label>Footer Credit Line</label><input type="text" name="footer_credit"></div>
+          <div class="field"><label>Footer CMS Link Label</label><input type="text" name="footer_cms_label"></div>
+          <div class="field"><label>Case Study Back Link</label><input type="text" name="case_back_label"></div>
+          <div class="field"><label>Case Study Return Home</label><input type="text" name="case_return_home"></div>
+          <div class="field"><label>Next Case Study Kicker</label><input type="text" name="case_next_kicker"></div>
+          <div class="field"><label>Next Case Study Button</label><input type="text" name="case_next_cta"></div>
+
+          <div class="field is-full form-actions">
+            <button type="submit" class="btn btn-primary">Save All Site Copy</button>
           </div>
         </form>
       </section>

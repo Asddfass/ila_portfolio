@@ -96,8 +96,13 @@
 
     const { site_profile: profile, project, nextProject } = json.data;
     const displayName = profile?.display_name || 'ALI HASSAN SALI';
+    const copy = profile?.site_copy || {};
     document.title = `${project.title} — ${displayName}`;
     document.querySelectorAll('[data-brand-name]').forEach((el) => (el.textContent = displayName));
+    document.querySelectorAll('[data-copy]').forEach((el) => {
+      const k = el.getAttribute('data-copy');
+      if (k && typeof copy[k] === 'string' && copy[k].trim() !== '') el.textContent = copy[k];
+    });
     const footerCopy = document.querySelector('[data-footer-copy]');
     if (footerCopy) footerCopy.textContent = `© ${new Date().getFullYear()} ${displayName}.`;
 
@@ -151,10 +156,10 @@
       document.getElementById('nextProjectWrap').innerHTML = `
         <a href="/project?slug=${encodeURIComponent(nextProject.slug)}" class="next-project">
           <div>
-            <span class="meta-cell-label">Next Case Study</span>
+            <span class="meta-cell-label">${esc(copy.case_next_kicker || 'Next Case Study')}</span>
             <div class="section-title" style="font-size:var(--text-2xl);">${esc(nextProject.title)}</div>
           </div>
-          <span class="btn btn-ghost">Read Next →</span>
+          <span class="btn btn-ghost">${esc(copy.case_next_cta || 'Read Next →')}</span>
         </a>
       `;
     }

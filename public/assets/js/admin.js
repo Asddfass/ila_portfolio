@@ -150,6 +150,7 @@
     renderExperiences();
     renderSkills();
     populateProfileForm();
+    populateSiteCopyForm();
   }
 
   function renderCounts() {
@@ -721,6 +722,41 @@
       loadAll();
     } else {
       showToast(res.error || 'Failed to save profile.', true);
+    }
+  });
+
+  // 5b. Site Copy & Labels
+  function populateSiteCopyForm() {
+    const form = document.getElementById('siteCopyForm');
+    if (!form) return;
+    const copy = state.site_profile?.site_copy || {};
+    for (const [key, val] of Object.entries(copy)) {
+      const input = form.elements.namedItem(key);
+      if (input) input.value = val ?? '';
+    }
+  }
+
+  document.getElementById('siteCopyForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const site_copy = Object.fromEntries(fd.entries());
+    const res = await apiPost('save_site_copy', { site_copy });
+    if (res.ok) {
+      showToast('All site copy & labels saved.');
+      loadAll();
+    } else {
+      showToast(res.error || 'Failed to save site copy.', true);
+    }
+  });
+
+  document.getElementById('resetCopyBtn')?.addEventListener('click', async () => {
+    if (!confirm('Reset all site labels and headings back to defaults?')) return;
+    const res = await apiPost('reset_site_copy');
+    if (res.ok) {
+      showToast('Site copy reset to defaults.');
+      loadAll();
+    } else {
+      showToast(res.error || 'Reset failed.', true);
     }
   });
 
