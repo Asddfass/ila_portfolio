@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ALI HASSAN SALI — Portfolio</title>
   <meta name="description" content="BSCS developer building production web platforms, sensor-fusion prototypes, and machine learning pipelines.">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/main.css">
 </head>
@@ -17,132 +19,116 @@
 
   <header class="site-header" data-site-header>
     <div class="container header-inner">
-      <a href="/" class="brand-link">
-        <span data-brand-name>ALI HASSAN SALI</span>
-      </a>
+      <a href="/" class="brand-link" data-brand-name>ALI HASSAN SALI</a>
 
-      <nav class="site-nav" data-site-nav aria-label="Primary">
-        <a href="#story" data-copy="nav_story">Story</a>
-        <a href="#capabilities" data-copy="nav_capabilities">Capabilities</a>
-        <a href="#work" data-copy="nav_work">Work</a>
-        <a href="#achievements" data-copy="nav_achievements">Achievements</a>
-        <a href="#contact" data-copy="nav_contact">Contact</a>
-      </nav>
+      <div class="header-right-group">
+        <nav class="site-nav" data-site-nav aria-label="Primary">
+          <a href="#story" data-copy="nav_story">Story</a>
+          <a href="#capabilities" data-copy="nav_capabilities">Capabilities</a>
+          <a href="#work" data-copy="nav_work">Work</a>
+          <a href="#achievements" data-copy="nav_achievements">Achievements</a>
+          <a href="#contact" data-copy="nav_contact">Contact</a>
+        </nav>
 
-      <div class="header-right">
-        <span class="status-pill" data-status-pill>
-          <span class="status-dot" data-status-dot aria-hidden="true"></span>
-          <span data-status-label>Open to collaborations &amp; roles</span>
-        </span>
-        <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Toggle navigation">
-          <span aria-hidden="true">☰</span>
-        </button>
+        <div class="header-meta">
+          <span class="live-clock" data-live-clock>--:-- PHT</span>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle light and dark theme" title="Toggle theme">☀</button>
+          <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-label="Toggle navigation">☰</button>
+        </div>
       </div>
     </div>
   </header>
 
-  <main id="portfolioMain">
-    <!-- CHAPTER 1: Full-Viewport Cinematic Obsidian Hero -->
+  <main>
+    <!-- CHAPTER 1: Glinto Hero (Giant Lime Wordmark + 3 Tactile Dots + Portrait + Pale-Lime Marquee) -->
     <section class="hero-stage" data-hero-stage>
-      <div class="container hero-inner" data-hero-inner>
-        <div>
-          <div class="hero-eyebrow">
-            <span data-role-title>Computer Science Student &amp; Full-Stack Developer</span>
-          </div>
-
-          <h1 class="hero-headline" data-hero-headline>
-            <span class="hero-line-mask"><span class="hero-line hero-line-1">Engineering deliberate software</span></span>
-            <span class="hero-line-mask"><span class="hero-line hero-line-2">across web systems, computer</span></span>
-            <span class="hero-line-mask"><span class="hero-line hero-line-3">vision, and applied AI.</span></span>
+      <div class="container hero-main" data-hero-inner>
+        <div class="hero-left">
+          <h1 class="hero-wordmark" data-hero-wordmark>
+            <span class="hero-line-mask"><span class="hero-line hero-line-1">ALI HASSAN</span></span>
+            <span class="hero-line-mask"><span class="hero-line hero-line-2">SALI</span></span>
           </h1>
 
-          <p class="hero-subcopy" data-hero-subcopy>
-            BSCS developer building production web platforms, sensor-fusion prototypes, and machine learning pipelines with clean architecture and visual restraint.
+          <p class="hero-tagline" data-hero-headline>
+            Engineering deliberate software across web systems, computer vision, and applied AI.
           </p>
 
-          <div class="hero-actions">
-            <a href="#work" class="btn btn-light" data-copy="hero_cta_primary">Selected Work →</a>
-            <a href="#story" class="btn btn-ghost-dark" data-copy="hero_cta_secondary">Read the Story</a>
-          </div>
+          <a href="#capabilities" class="hero-scroll-prompt">
+            <span data-copy="hero_scroll_cue">and I can</span>
+            <span aria-hidden="true">↓</span>
+          </a>
         </div>
 
-        <div class="hero-portrait-wrap" data-hero-portrait>
-          <div class="hero-portrait-frame">
-            <img src="/assets/images/profile_pic.jpg" alt="ALI HASSAN SALI portrait" data-profile-img>
+        <div class="hero-right">
+          <div class="hero-dots" aria-hidden="true">
+            <span class="hero-dot"></span>
+            <span class="hero-dot"></span>
+            <span class="hero-dot is-muted"></span>
           </div>
-          <div class="hero-portrait-caption">
-            <span data-portrait-name>ALI HASSAN SALI</span>
-            <span data-portrait-location>Philippines</span>
+
+          <div class="hero-media-block" data-hero-portrait>
+            <div class="hero-portrait-frame">
+              <img src="/assets/images/profile_pic.jpg" alt="ALI HASSAN SALI portrait" data-profile-img>
+              <span class="hero-portrait-badge">
+                <span class="status-dot" data-status-dot aria-hidden="true"></span>
+                <span data-status-label>Open to collaborations &amp; roles</span>
+              </span>
+            </div>
+            <a href="#work" class="underlined-link" data-copy="hero_cta_primary">view all works →</a>
           </div>
         </div>
       </div>
 
-      <div class="container hero-footer-bar">
-        <span data-hero-counts>Selected Case Studies · Milestones</span>
-        <a href="#story" class="scroll-cue">
-          <span data-copy="hero_scroll_cue">Scroll to explore</span>
-          <span class="scroll-cue-line" aria-hidden="true"></span>
-        </a>
+      <!-- Full-bleed pale-lime scrolling marquee -->
+      <div class="glinto-marquee" aria-hidden="true">
+        <div class="marquee-track" data-marquee-track></div>
       </div>
     </section>
 
-    <!-- CHAPTER 2: Pinned Scroll-Scrubbed Storytelling Manifesto -->
-    <section id="story" class="story-track" data-story-track>
-      <div class="story-sticky">
-        <div class="container story-inner">
-          <div class="story-header">
-            <span data-copy="story_kicker">01 / THE STORY</span>
-            <div class="story-progress-bar" aria-hidden="true">
-              <div class="story-progress-fill" data-story-fill></div>
-            </div>
-          </div>
-
-          <p class="story-manifesto" data-scrub-manifesto>
-            I am ALI HASSAN SALI, a Computer Science student and developer focused on turning complex technical problems into clear, dependable software.
-          </p>
-
-          <div class="story-metrics">
-            <div>
-              <span class="meta-cell-label" data-copy="metric_1_label">Discipline</span>
-              <span class="meta-cell-value" data-copy="metric_1_value">Web · AI · Embedded Vision</span>
-            </div>
-            <div>
-              <span class="meta-cell-label" data-copy="metric_2_label">Published Work</span>
-              <span class="meta-cell-value mono" data-metric-projects>4 Case Studies</span>
-            </div>
-            <div>
-              <span class="meta-cell-label" data-copy="metric_3_label">Experience</span>
-              <span class="meta-cell-value mono" data-metric-exp>2 Core Chapters</span>
-            </div>
-            <div>
-              <span class="meta-cell-label" data-copy="metric_4_label">Availability</span>
-              <span class="meta-cell-value" data-metric-status>Open to collaborations &amp; roles</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CHAPTER 3: Pinned 4-Stage Capability Storytelling -->
+    <!-- CHAPTER 2: Pinned Glinto Capabilities Stage (Centered + Floating Images + 4-Segment Bottom Bar) -->
     <section id="capabilities" class="pillars-track" data-pillars-track>
       <div class="pillars-sticky">
-        <div class="container pillars-grid">
-          <div>
-            <div class="pillars-kicker" data-copy="capabilities_kicker">02 / HOW I BUILD</div>
-            <div class="pillars-nav-list" role="tablist" aria-label="Engineering capabilities" data-pillars-nav></div>
+        <div class="pillars-stage">
+          <div class="pillar-float pillar-float-left" data-float-left>
+            <img src="/uploads/project_home_culinary_cover.png" alt="" loading="lazy">
           </div>
-          <div class="pillars-stage-panel" data-pillars-slides></div>
+          <div class="pillar-float pillar-float-right" data-float-right>
+            <img src="/uploads/project_bakehouse_cover.jpg" alt="" loading="lazy">
+          </div>
+
+          <div class="pillars-center-wrap" data-pillars-slides></div>
+        </div>
+
+        <div class="pillars-bottom-bar" role="tablist" aria-label="Capability chapters" data-pillars-bar></div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: Story & Horizontal Scroll Pale-Lime Cards (Glinto "How we work" style) -->
+    <section id="story" class="hscroll-track" data-hscroll-track>
+      <div class="hscroll-sticky">
+        <div class="container">
+          <div class="hscroll-header" id="achievements">
+            <span class="glinto-tag" data-copy="achievements_title">Achievements</span>
+            <h2 class="section-heading-lg" data-copy="achievements_kicker">Recognition &amp; Milestones</h2>
+            <p class="section-lead" data-portrait-bio>
+              I am ALI HASSAN SALI, a Computer Science student and developer focused on turning complex technical problems into clear, dependable software.
+            </p>
+          </div>
+
+          <div class="hscroll-viewport">
+            <div class="hscroll-cards" data-hscroll-cards></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- CHAPTER 4: Selected Work — Parallax Showcases -->
+    <!-- CHAPTER 4: Selected Work — Glinto Dark Editorial Showcases -->
     <section id="work" class="section">
       <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="section-kicker" data-copy="work_kicker">03 / Selected Work</span>
-            <h2 class="section-title" data-copy="work_title">Featured Case Studies</h2>
+        <div class="section-header-row">
+          <div style="display:flex; flex-direction:column; align-items:flex-start; gap:1rem;">
+            <span class="glinto-tag" data-copy="work_kicker">03 / Selected Work</span>
+            <h2 class="section-heading-lg" data-copy="work_title">Featured Case Studies</h2>
           </div>
           <div class="filter-bar" role="tablist" aria-label="Filter projects by category" data-filter-bar></div>
         </div>
@@ -151,58 +137,91 @@
       </div>
     </section>
 
-    <!-- CHAPTER 5: Sticky Portrait + Achievements & Experience -->
-    <section id="achievements" class="section">
-      <div class="container profile-story-grid">
-        <aside class="sticky-portrait-col reveal">
-          <span class="section-kicker" data-copy="profile_kicker">04 / Profile &amp; Record</span>
-          <div class="portrait-editorial-frame">
-            <img src="/assets/images/profile_pic.jpg" alt="ALI HASSAN SALI" loading="lazy" data-profile-img>
-          </div>
-          <p class="portrait-bio" data-portrait-bio></p>
-        </aside>
-
-        <div>
-          <div style="margin-bottom: 4rem;">
-            <span class="section-kicker" data-copy="achievements_kicker">Recognition &amp; Milestones</span>
-            <h2 class="section-title" style="margin-bottom: 2rem;" data-copy="achievements_title">Achievements</h2>
-            <div class="ledger-list" data-achievements-list></div>
-          </div>
-
-          <div id="experience">
-            <span class="section-kicker" data-copy="experience_kicker">Background</span>
-            <h2 class="section-title" style="margin-bottom: 2rem;" data-copy="experience_title">Experience &amp; Timeline</h2>
-            <div class="exp-list" data-experiences-list></div>
-          </div>
+    <!-- CHAPTER 5: Experience & Timeline -->
+    <section id="experience" class="section" style="border-top: 1px solid var(--border-hairline);">
+      <div class="container">
+        <div style="display:flex; flex-direction:column; align-items:flex-start; gap:1rem; margin-bottom:2.75rem;">
+          <span class="glinto-tag" data-copy="experience_kicker">Background</span>
+          <h2 class="section-heading-lg" data-copy="experience_title">Experience &amp; Timeline</h2>
         </div>
+
+        <div class="exp-list" data-experiences-list></div>
       </div>
     </section>
 
-    <!-- CHAPTER 6: Full-Bleed Obsidian Closing CTA -->
+    <!-- CHAPTER 6: Glinto Closing CTA + Double-Circle Lime Motif -->
     <section id="contact" class="closing-section">
-      <div class="container contact-block">
+      <div class="container closing-grid">
         <div>
-          <span class="section-kicker" style="color: var(--accent-status-bright);" data-copy="contact_kicker">05 / Start a Conversation</span>
-          <h2 class="contact-headline" data-copy="contact_headline">Let's build something deliberate.</h2>
-        </div>
-
-        <div class="contact-details">
-          <p class="contact-bio" data-copy="contact_subcopy">
+          <span class="glinto-tag" data-copy="contact_kicker">05 / Start a Conversation</span>
+          <h2 class="closing-headline" data-copy="contact_headline">Let's build something deliberate.</h2>
+          <p class="closing-subcopy" data-copy="contact_subcopy">
             Available for software engineering collaborations, web systems, and applied AI projects.
           </p>
-          <a href="mailto:alihassansa@gmail.com" class="btn btn-light" data-contact-email>alihassansa@gmail.com →</a>
-          <div class="social-links" data-social-links></div>
+          <a href="mailto:alihassansa@gmail.com" class="btn btn-lime" data-contact-email>start a project</a>
+        </div>
+
+        <div class="glinto-double-orb" aria-hidden="true">
+          <div class="orb-cluster">
+            <span class="orb-circle orb-circle-a"></span>
+            <span class="orb-circle orb-circle-b"></span>
+            <span class="orb-mini"></span>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <span data-footer-copy>© 2026 ALI HASSAN SALI. Built with Vanilla CSS &amp; Turso SQLite.</span>
-      <a href="/admin" class="footer-cms-link" data-copy="footer_cms_label">CMS Admin →</a>
+    <div class="container footer-grid">
+      <div class="footer-top-cols">
+        <div>
+          <span class="footer-col-label">sitemap</span>
+          <div class="footer-links-row">
+            <a href="#story" data-copy="nav_story">Story</a>
+            <a href="#capabilities" data-copy="nav_capabilities">Capabilities</a>
+            <a href="#work" data-copy="nav_work">Work</a>
+            <a href="#achievements" data-copy="nav_achievements">Achievements</a>
+            <a href="#contact" data-copy="nav_contact">Contact</a>
+          </div>
+        </div>
+
+        <div>
+          <span class="footer-col-label">links</span>
+          <div class="footer-links-row" data-social-links></div>
+        </div>
+      </div>
+
+      <div>
+        <span class="footer-col-label">info</span>
+        <div class="footer-info-list">
+          <div class="footer-info-row">
+            <span class="footer-info-key">email</span>
+            <span class="footer-info-val" data-footer-email>alihassansa@gmail.com</span>
+            <button type="button" class="copy-btn" data-copy-email>copy</button>
+          </div>
+          <div class="footer-info-row">
+            <span class="footer-info-key">location</span>
+            <span class="footer-info-val" data-portrait-location>Philippines</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-footer-copy>© 2026 ALI HASSAN SALI. Built with Vanilla CSS &amp; Turso SQLite.</span>
+        <a href="/admin" class="copy-btn" style="font-family:var(--font-mono);" data-copy="footer_cms_label">CMS Admin →</a>
+      </div>
     </div>
   </footer>
+
+  <!-- Floating Glinto Lime-Mint Contact Orb -->
+  <a href="#contact" class="floating-orb" aria-label="Jump to contact" data-floating-orb>
+    <span class="orb-eyes" aria-hidden="true">
+      <span class="orb-eye" data-orb-eye></span>
+      <span class="orb-eye" data-orb-eye></span>
+    </span>
+    <span class="orb-label">Contact</span>
+  </a>
 
   <script src="/assets/js/main.js" defer></script>
 </body>
