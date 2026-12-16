@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Built-in CMS — ALI HASSAN SALI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body>
+  <div class="cms-shell">
+    <aside class="cms-sidebar">
+      <div class="cms-brand">
+        <span>ALI HASSAN SALI</span>
+        <span class="cms-badge">CMS</span>
+      </div>
+
+      <nav class="cms-nav" aria-label="CMS Modules">
+        <button class="cms-nav-btn is-active" type="button" data-tab-btn="projects">
+          <span>Projects</span>
+          <span class="cms-count" id="countProjects">0</span>
+        </button>
+        <button class="cms-nav-btn" type="button" data-tab-btn="achievements">
+          <span>Achievements</span>
+          <span class="cms-count" id="countAchievements">0</span>
+        </button>
+        <button class="cms-nav-btn" type="button" data-tab-btn="experiences">
+          <span>Experience</span>
+          <span class="cms-count" id="countExperiences">0</span>
+        </button>
+        <button class="cms-nav-btn" type="button" data-tab-btn="skills">
+          <span>Skills Matrix</span>
+          <span class="cms-count" id="countSkills">0</span>
+        </button>
+        <button class="cms-nav-btn" type="button" data-tab-btn="profile">
+          <span>Site Profile</span>
+        </button>
+        <button class="cms-nav-btn" type="button" data-tab-btn="backup">
+          <span>Backup &amp; Cloud</span>
+        </button>
+      </nav>
+
+      <div class="cms-sidebar-footer">
+        <div id="signedInAs" style="font-family:var(--font-mono); font-size:0.72rem; color:var(--ink-tertiary); padding-inline:0.5rem;">
+          Checking session…
+        </div>
+        <a href="/" target="_blank" class="btn">View Live Site ↗</a>
+        <button type="button" id="logoutBtn" class="btn">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="cms-main">
+      <!-- Panel 1: Projects -->
+      <section class="cms-panel is-active" data-tab-panel="projects">
+        <div class="cms-topbar">
+          <div>
+            <h1 class="cms-page-title">Projects &amp; Case Studies</h1>
+            <p class="cms-page-sub">Create, edit, publish, or draft portfolio projects with cover images and Markdown write-ups.</p>
+          </div>
+          <button class="btn btn-primary" type="button" id="newProjectBtn">+ New Project</button>
+        </div>
+        <div id="projectsList" class="item-list"></div>
+      </section>
+
+      <!-- Panel 2: Achievements -->
+      <section class="cms-panel" data-tab-panel="achievements">
+        <div class="cms-topbar">
+          <div>
+            <h1 class="cms-page-title">Achievements &amp; Milestones</h1>
+            <p class="cms-page-sub">Awards, certifications, academic milestones, and internship highlights.</p>
+          </div>
+          <button class="btn btn-primary" type="button" id="newAchBtn">+ New Achievement</button>
+        </div>
+        <div id="achievementsList" class="item-list"></div>
+      </section>
+
+      <!-- Panel 3: Experience -->
+      <section class="cms-panel" data-tab-panel="experiences">
+        <div class="cms-topbar">
+          <div>
+            <h1 class="cms-page-title">Experience &amp; Timeline</h1>
+            <p class="cms-page-sub">Expandable timeline rows shown on the homepage.</p>
+          </div>
+          <button class="btn btn-primary" type="button" id="newExpBtn">+ New Experience</button>
+        </div>
+        <div id="experiencesList" class="item-list"></div>
+      </section>
+
+      <!-- Panel 4: Skills -->
+      <section class="cms-panel" data-tab-panel="skills">
+        <div class="cms-topbar">
+          <div>
+            <h1 class="cms-page-title">Skills &amp; Tech Matrix</h1>
+            <p class="cms-page-sub">Grouped capability pillars displayed in the pinned scrollytelling chapter.</p>
+          </div>
+          <button class="btn btn-primary" type="button" id="newSkillBtn">+ New Skill Group</button>
+        </div>
+        <div id="skillsList" class="item-list"></div>
+      </section>
+
+      <!-- Panel 5: Site Profile -->
+      <section class="cms-panel" data-tab-panel="profile">
+        <div class="cms-topbar">
+          <div>
+            <h1 class="cms-page-title">Site Profile &amp; Copy</h1>
+            <p class="cms-page-sub">Edit your headline, display name, availability status, portrait, bio, and social links.</p>
+          </div>
+        </div>
+        <form id="profileForm" class="card form-grid">
+          <div class="field">
+            <label>Display Name</label>
+            <input type="text" name="display_name" required>
+          </div>
+          <div class="field">
+            <label>Brand Mark</label>
+            <input type="text" name="brand_mark" maxlength="8">
+          </div>
+          <div class="field is-full">
+            <label>Role Eyebrow</label>
+            <input type="text" name="role_title">
+          </div>
+          <div class="field is-full">
+            <label>Hero Headline</label>
+            <input type="text" name="hero_headline">
+          </div>
+          <div class="field is-full">
+            <label>Hero Subcopy</label>
+            <textarea name="hero_subcopy" style="min-height:80px"></textarea>
+          </div>
+          <div class="field is-full">
+            <label>Bio (Story &amp; Profile Section)</label>
+            <textarea name="bio" style="min-height:95px"></textarea>
+          </div>
+          <div class="field is-full">
+            <label>Profile Portrait Image</label>
+            <div class="upload-row">
+              <input type="text" name="profile_image" id="profileImageInput" placeholder="assets/images/profile_pic.jpg">
+              <label class="btn" style="white-space:nowrap;">
+                Upload Portrait
+                <input type="file" id="profileFileInput" accept="image/*" hidden>
+              </label>
+            </div>
+          </div>
+          <div class="field">
+            <label>Location</label>
+            <input type="text" name="location">
+          </div>
+          <div class="field">
+            <label>Availability Label</label>
+            <input type="text" name="availability_label">
+          </div>
+          <div class="field is-full">
+            <label class="checkbox-row">
+              <input type="checkbox" name="availability_open">
+              Show active green availability indicator
+            </label>
+          </div>
+          <div class="field">
+            <label>Email</label>
+            <input type="email" name="email">
+          </div>
+          <div class="field">
+            <label>GitHub URL</label>
+            <input type="url" name="github_url">
+          </div>
+          <div class="field">
+            <label>LinkedIn URL</label>
+            <input type="url" name="linkedin_url">
+          </div>
+          <div class="field">
+            <label>Resume URL</label>
+            <input type="url" name="resume_url">
+          </div>
+          <div class="field is-full form-actions">
+            <button type="submit" class="btn btn-primary">Save Site Profile</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Panel 6: Backup -->
+      <section class="cms-panel" data-tab-panel="backup">
+        <div class="cms-topbar">
+          <div>
+            <h1 class="cms-page-title">Backup &amp; Cloud Storage</h1>
+            <p class="cms-page-sub">Backed by Turso Cloud SQLite on Vercel (and local SQLite during development).</p>
+          </div>
+        </div>
+        <div class="card" style="display:flex; flex-direction:column; gap:1.25rem;">
+          <div>
+            <h2 style="margin:0 0 0.35rem; font-family:var(--font-display); font-size:1.1rem;">Export JSON Snapshot</h2>
+            <p style="margin:0 0 0.85rem; color:var(--ink-secondary);">Download all projects, achievements, experience, skills, and profile settings as a portable JSON file.</p>
+            <a href="/api/cms?action=export_json" class="btn btn-primary">Download JSON Backup ↓</a>
+          </div>
+          <div style="padding-top:1.25rem; border-top:1px solid var(--border-hairline);">
+            <h2 style="margin:0 0 0.35rem; font-family:var(--font-display); font-size:1.1rem;">Restore from JSON Backup</h2>
+            <p style="margin:0 0 0.85rem; color:var(--ink-secondary);">Import a previously exported JSON file to restore or migrate your content.</p>
+            <label class="btn">
+              Choose JSON Backup File
+              <input type="file" id="importJsonInput" accept="application/json,.json" hidden>
+            </label>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Shared Modal Editor -->
+  <div class="modal-backdrop" id="editorModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">Edit</h2>
+        <button type="button" class="btn" id="modalClose" aria-label="Close">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="cmsToast" role="status" aria-live="polite"></div>
+
+  <script src="/assets/js/admin.js" defer></script>
+</body>
+</html>

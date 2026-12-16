@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <linearGradient id="mlbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7F6F2"/>
+      <stop offset="100%" stop-color="#ECEAE3"/>
+    </linearGradient>
+    <pattern id="mlgrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(17,17,17,0.04)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="750" fill="url(#mlbg)"/>
+  <rect width="1200" height="750" fill="url(#mlgrid)"/>
+
+  <!-- Header -->
+  <text x="72" y="84" font-family="monospace" font-size="13" fill="#6B6862" letter-spacing="2">CC105 APPLIED MACHINE LEARNING · DJANGO DEPLOYMENT</text>
+  <text x="72" y="128" font-family="sans-serif" font-size="32" font-weight="700" fill="#111111">Diabetes Risk Prediction Pipeline (100K Clinical Rows)</text>
+
+  <!-- 4 Pipeline Stage Cards -->
+  <g font-family="monospace">
+    <rect x="72" y="180" width="236" height="122" rx="10" fill="#FFFFFF" stroke="#DCD8CE"/>
+    <text x="94" y="212" font-size="11" fill="#8A867F">STAGE 01 · PREP</text>
+    <text x="94" y="244" font-size="22" font-weight="700" fill="#111111">100,000</text>
+    <text x="94" y="274" font-size="12" fill="#5A5854">SMOTE 91/9 Rebalance</text>
+
+    <rect x="344" y="180" width="236" height="122" rx="10" fill="#FFFFFF" stroke="#DCD8CE"/>
+    <text x="366" y="212" font-size="11" fill="#8A867F">STAGE 02 · MODELS</text>
+    <text x="366" y="244" font-size="20" font-weight="700" fill="#111111">XGBoost / RF</text>
+    <text x="366" y="274" font-size="12" fill="#5A5854">+ Logistic Regression</text>
+
+    <rect x="616" y="180" width="236" height="122" rx="10" fill="#FFFFFF" stroke="#DCD8CE"/>
+    <text x="638" y="212" font-size="11" fill="#8A867F">STAGE 03 · METRIC</text>
+    <text x="638" y="244" font-size="22" font-weight="700" fill="#1F6F50">Recall-First</text>
+    <text x="638" y="274" font-size="12" fill="#5A5854">Clinical FN Minimization</text>
+
+    <rect x="888" y="180" width="240" height="122" rx="10" fill="#111111"/>
+    <text x="910" y="212" font-size="11" fill="#9CA3AF">STAGE 04 · LIVE APP</text>
+    <text x="910" y="244" font-size="20" font-weight="700" fill="#FFFFFF">Django + BS5</text>
+    <text x="910" y="274" font-size="12" fill="#D1D5DB">8-Feature Risk Inference</text>
+  </g>
+
+  <!-- Recall / ROC Curve Panel -->
+  <rect x="72" y="344" width="1056" height="332" rx="12" fill="#FFFFFF" stroke="#DCD8CE"/>
+  <text x="108" y="388" font-family="monospace" font-size="12" fill="#6B6862" letter-spacing="1.5">MODEL BENCHMARK · EVALUATION CURVE &amp; FEATURE WEIGHTS</text>
+
+  <!-- ROC Curve -->
+  <g transform="translate(108, 420)">
+    <line x1="0" y1="210" x2="420" y2="210" stroke="#D1CEC5" stroke-width="1.5"/>
+    <line x1="0" y1="0" x2="0" y2="210" stroke="#D1CEC5" stroke-width="1.5"/>
+    <line x1="0" y1="210" x2="420" y2="0" stroke="#D1CEC5" stroke-width="1" stroke-dasharray="5 5"/>
+    <path d="M 0 210 Q 30 35 160 18 T 420 0" fill="none" stroke="#111111" stroke-width="3"/>
+    <path d="M 0 210 Q 55 75 190 42 T 420 0" fill="none" stroke="#1F6F50" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="240" y="55" font-family="monospace" font-size="12" fill="#111111">XGBoost (Best Recall)</text>
+    <text x="240" y="78" font-family="monospace" font-size="12" fill="#1F6F50">Random Forest</text>
+  </g>
+
+  <!-- Horizontal Feature Importance Bars -->
+  <g transform="translate(610, 426)" font-family="monospace" font-size="12" fill="#111111">
+    <text x="0" y="16">HbA1c Level</text>
+    <rect x="150" y="4" width="320" height="14" rx="3" fill="#111111"/>
+
+    <text x="0" y="56">Blood Glucose</text>
+    <rect x="150" y="44" width="275" height="14" rx="3" fill="#2D2C29"/>
+
+    <text x="0" y="96">Age</text>
+    <rect x="150" y="84" width="190" height="14" rx="3" fill="#5A5854"/>
+
+    <text x="0" y="136">BMI</text>
+    <rect x="150" y="124" width="155" height="14" rx="3" fill="#8A867F"/>
+
+    <text x="0" y="176">Hypertension</text>
+    <rect x="150" y="164" width="110" height="14" rx="3" fill="#B6B2A9"/>
+  </g>
+</svg>

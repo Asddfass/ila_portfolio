@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>First-Run Setup — ALI HASSAN SALI CMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/admin.css">
+</head>
+<body>
+  <main class="auth-shell">
+    <section class="auth-card">
+      <div class="auth-kicker">One-Time Setup · Turso / SQLite</div>
+      <h1 class="auth-title">Create CMS Admin</h1>
+      <p class="auth-desc">Set your admin credentials once. Passwords are stored using salted <code>scrypt</code> hashing.</p>
+
+      <div id="authError" class="alert alert-error" style="display:none;"></div>
+
+      <form id="setupForm" style="display:flex; flex-direction:column; gap:1rem;">
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" value="admin" required autofocus>
+        </div>
+        <div class="field">
+          <label for="password">Password (min 8 characters)</label>
+          <input id="password" name="password" type="password" required>
+        </div>
+        <div class="field">
+          <label for="confirm_password">Confirm Password</label>
+          <input id="confirm_password" name="confirm_password" type="password" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%; padding:0.78rem;">Create Admin &amp; Open CMS →</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    (async () => {
+      const status = await fetch('/api/auth', { credentials: 'same-origin' }).then((r) => r.json());
+      if (status.authenticated) return (window.location.href = '/admin');
+      if (status.hasAdmin) return (window.location.href = '/admin/login');
+
+      const form = document.getElementById('setupForm');
+      const errEl = document.getElementById('authError');
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        errEl.style.display = 'none';
+        const fd = new FormData(form);
+        const username = String(fd.get('username') || '').trim();
+        const password = String(fd.get('password') || '');
+        const confirm = String(fd.get('confirm_password') || '');
+        if (password !== confirm) {
+          errEl.textContent = 'Passwords do not match.';
+          errEl.style.display = 'block';
+          return;
+        }
+        const res = await fetch('/api/auth', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'setup', username, password }),
+        }).then((r) => r.json());
+        if (res.ok) {
+          window.location.href = '/admin';
+        } else {
+          errEl.textContent = res.error || 'Setup failed.';
+          errEl.style.display = 'block';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
